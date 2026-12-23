@@ -207,8 +207,8 @@ ReturnLineItem:
       description: |
         A flag that indicates that the return was performed offline.
         In this case, it is impossible to get the electronic version of
-        the original transaction and all the corresponding addtional
-        information.  Return can still be done but some of the business
+        the original transaction and all the corresponding additional
+        information.  Return can still be done, but some of the business
         rules might be impossible to enforce.  For example, the same item
         can be returned twice.
       type: boolean
@@ -247,6 +247,7 @@ TenderInLineItem:
       $ref: "common.yaml#/ControlledOperation"
   required:
     - tender
+    - tenderInType
   additionalProperties: false
 
 TenderInTypeEnum:
