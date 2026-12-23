@@ -38,6 +38,13 @@ flowchart LR
 
 All changes, including small ones, are made on a branch.
 
+- `main` is the **only** long-lived branch. Do not create or push to other long-lived
+  branches (e.g. `master`).
+- Always create your branch from an up-to-date `main`, never from another feature branch.
+  Otherwise your pull request will also contain the other branch's commits.
+- Check before pushing that you push your own branch, not `main` or `master`:
+  `git push origin <your-branch>`.
+
 Name the branch `<type>/<short-description>`, using lowercase words separated by hyphens:
 
 | Type       | Use for                                   | Example                        |
