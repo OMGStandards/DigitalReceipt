@@ -103,11 +103,11 @@ Commission:
   properties:
     commissionPlanID:
       description: |
-        Identifier of the commision plan that is used to calculate the Commission.
+        Identifier of the commission plan that is used to calculate the Commission.
       type: string
     typeCode:
       description: |
-        Type of the commision .
+        Type of the commission.
       type: string
     spiffFlag:
       description: |
