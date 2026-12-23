@@ -781,7 +781,7 @@ Reason:
 
 ControlledOperation:
   description: |
-    Additional details about an operation that require special control.
+    Additional details about an operation that requires special control.
   type: object
   properties:
     reason:

@@ -11,7 +11,7 @@ MoneyTransfer:
   properties:
     transferID:
       description: |
-        A unique identifier of the transafer.
+        A unique identifier of the transfer.
       type: string
     transferName:
       description: |

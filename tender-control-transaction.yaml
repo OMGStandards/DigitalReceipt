@@ -6,7 +6,7 @@ TenderControlTransaction:
     changes in two differnt tender repositories.  Another option is to record movement
     of tender from one repository to an accountable associate and then movement of tender
     from the associate to another tender repository.  In this case every transaction
-    channges balance only in one tender repository and records the associate accountable
+    changes balance only in one tender repository and records the associate accountable
     for the money.
   type: object
   properties:
