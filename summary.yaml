@@ -21,10 +21,10 @@ BusinessUnitSummary:
         The date and time summary period finished.
       type: string
       format: date-time  
-    metrics:
+    metricAggregate:
       description: |
-        Store business metrics
-      $ref: "#/Metrics"
+        A summary roll-up of store business metrics
+      $ref: "#/MetricAggregate"
     summaryPerWorkstation:
       description: |
         Summary data per workstation
@@ -42,7 +42,7 @@ SummaryPeriodTypeEnum:
     - BusinessDay
     - Custom
 
-Metrics:
+MetricAggregate:
   description: |
     A set of quantifiable measures that is used to track and assess the
     performance, efficiency and quality of retail operations. Metrics
@@ -50,21 +50,21 @@ Metrics:
     unit metrics or metrics for a particular workstation.
   type: object
   properties:
-    transactionCounts:
+    transactionCountAggregate:
       description: |
         Set of transaction counts.
-      $ref: "#/TransactionCounts"
-    transactionCountsPerType:
+      $ref: "#/TransactionCountAggregate"
+    transactionCountAggregatePerType:
       description: |
-        Transaction Counts for different types of transactions.
-      $ref: "#/TransactionTypeCountsCollection"
-    tradeMetrics:
+        A summary roll-up of transaction counts for different types of transactions.
+      $ref: "#/TransactionTypeCountAggregateCollection"
+    tradeMetricAggregate:
       description: |
-        Counts for different types of transactions.
-      $ref: "#/TradeMetrics"
-    customMetrics:
+        A summary roll-up of counts for different types of transactions.
+      $ref: "#/TradeMetricAggregate"
+    customMetricAggregates:
       description: |
-        Collection of customized metrics.
+        Collection of customized metric aggregates.
       $ref: "#/CustomMetricGroupCollection"
   additionalProperties: false
 
@@ -96,10 +96,10 @@ WorkstationSummary:
         The last transaction sequence number
       type: integer
       format: int32
-    metrics:
+    metricAggregate:
       description: |
-        Store business metrics
-      $ref: "#/Metrics"
+        A summary roll-up of store business metrics
+      $ref: "#/MetricAggregate"
   additionalProperties: false
 
 WorkstationSummaryCollection:
@@ -109,9 +109,9 @@ WorkstationSummaryCollection:
   items:
     $ref: "#/WorkstationSummary"  
 
-TransactionCounts:
+TransactionCountAggregate:
   description: |
-    Counts of transactions.
+    A summary roll-up of transaction counts.
   type: object
   properties:
     transactionCount:
@@ -146,44 +146,44 @@ TransactionCounts:
       format: int32
   additionalProperties: false
 
-TransactionTypeCounts:
+TransactionTypeCountAggregate:
   description: |
-    Transction counts for different types of transaction.
+    A summary roll-up of transaction counts for different types of transaction.
   type: object
   properties:
     transactionTypeCode:
       description: |
         Type code for the set of transaction counts.
       $ref: "transaction.yaml#/TransactionTypeCodeEnum"
-    transactionCounts:
+    transactionCountAggregate:
       description: |
         Set of transaction counts for the type.
-      $ref: "#/TransactionCounts"
+      $ref: "#/TransactionCountAggregate"
   additionalProperties: false
   required:
     - transactionTypeCode
 
-TransactionTypeCountsCollection:
+TransactionTypeCountAggregateCollection:
   description: |
-    Collection of transaction counts tender per transaction type.
-    Each member of the collection represents metrics per type.
+    Collection of transaction count aggregates per transaction type.
+    Each member of the collection represents a summary roll-up of metrics per type.
   type: array
   items:
-    $ref: "#/TransactionTypeCounts"
+    $ref: "#/TransactionTypeCountAggregate"
 
-TradeMetrics:
+TradeMetricAggregate:
   description: |
     A set of metrics associated with trade inside retail transaction.
   type: object
   properties:
-    tradeItemMetrics:
+    tradeItemMetricAggregate:
       description: |
-        Amount and Quantity metrics for trade items.
-      $ref: "#/TradeItemMetrics"
-    tradeItemMetricsPerGroup:
+        A summary roll-up of amount and quantity metrics for trade items.
+      $ref: "#/TradeItemMetricAggregate"
+    tradeItemMetricAggregatePerGroup:
       description: |
-        Trade Item Metrics captured for different item groups.
-      $ref: "#/TradeItemGroupMetricsCollection"
+        A summary roll-up of trade item metrics captured for different item groups.
+      $ref: "#/TradeItemGroupMetricAggregateCollection"
     discountAmountPerType:
       description: |
         Discounts for different discount types types.
@@ -192,17 +192,17 @@ TradeMetrics:
       description: |
         Taxes for different types of tax rules.
       $ref: "#/TaxAuthorityRuleAmountCollection"
-    tradeTenderMetrics:
+    tradeTenderMetricAggregate:
       description: |
-        Amount metrics for trade tenders.
-      $ref: "#/TradeTenderMetrics"
-    tradeTenderMetricsPerType:
+        A summary roll-up of amount metrics for trade tenders.
+      $ref: "#/TradeTenderMetricAggregate"
+    tradeTenderMetricAggregatePerType:
       description: |
-        Metrics captured for different tender types.
-      $ref: "#/TradeTenderTypeMetricsCollection"
+        A summary roll-up of metrics captured for different tender types.
+      $ref: "#/TradeTenderTypeMetricAggregateCollection"
   additionalProperties: false
 
-TradeItemMetrics:
+TradeItemMetricAggregate:
   description: |
     A set of metrics associated with trade items.
   type: object
@@ -221,7 +221,7 @@ TradeItemMetrics:
         in item prices. In case of VAT tax, where taxes are blended with
         price, Net Sales amount include tax amount.
       $ref: "common.yaml#/MonetaryAmount"
-    returnsAmount:
+    returnAmount:
       description: |
         Overall amount given back to customers due to sales returns of
         the previously sold items. Gross Sales typically do not include taxex
@@ -244,16 +244,16 @@ TradeItemMetrics:
         Gross Sales qunatity minus quantity of returns.
       type: integer
       format: int32
-    returnsQuantity:
+    returnQuantity:
       description: |
         Quantity of returns.
       type: integer
       format: int32
   additionalProperties: false
 
-TradeItemGroupMetrics:
+TradeItemGroupMetricAggregate:
   description: |
-    Trade item metrics for different types of item groups.
+    A summary roll-up of trade item metrics for different types of item groups.
   type: object
   properties:
     merchandiseHierarchyNode:
@@ -264,19 +264,19 @@ TradeItemGroupMetrics:
       description: |
         Item group used to scope amount and quantity metrics.
       $ref: "transaction-item.yaml#/ItemGroup"
-    tradeItemMetrics:
+    tradeItemMetricAggregate:
       description: |
-        Trade item metrics that correspond to the defined group
-      $ref: "#/TradeItemMetrics"
+        A summary roll-up of trade item metrics that correspond to the defined group
+      $ref: "#/TradeItemMetricAggregate"
   additionalProperties: false
 
-TradeItemGroupMetricsCollection:
+TradeItemGroupMetricAggregateCollection:
   description: |
-    Collection of trade item mentrics per item group.
-    Each member of the collection represents metrics per group.
+    Collection of trade item metric aggregates per item group.
+    Each member of the collection represents a summary roll-up of metrics per group.
   type: array
   items:
-    $ref: "#/TradeItemGroupMetrics"
+    $ref: "#/TradeItemGroupMetricAggregate"
 
 DiscountTypeAmount:
   description: |
@@ -328,7 +328,7 @@ TaxAuthorityRuleAmount:
       type: string
     taxableAmount:
       description: |
-        The amount that is subject to the Tax for axAuthority/taxRule.
+        The amount that is subject to the Tax for taxAuthority/taxRule.
       $ref: "common.yaml#/MonetaryAmount"  
     taxAmount:
       description: |
@@ -349,7 +349,7 @@ TaxAuthorityRuleAmountCollection:
   items:
     $ref: "#/TaxAuthorityRuleAmount"
 
-TradeTenderMetrics:
+TradeTenderMetricAggregate:
   description: |
     A set of metrics associated with trade tenders.
   type: object
@@ -368,9 +368,9 @@ TradeTenderMetrics:
       $ref: "common.yaml#/MonetaryAmount"
   additionalProperties: false
 
-TradeTenderTypeMetrics:
+TradeTenderTypeMetricAggregate:
   description: |
-    Tender metrics for different types of tender.
+    A summary roll-up of tender metrics for different types of tender.
   type: object
   properties:
     tenderType:
@@ -385,19 +385,19 @@ TradeTenderTypeMetrics:
       description: |
         TenderID for which metrics are captured.
       type: string
-    tradeTenderMetrics:
+    tradeTenderMetricAggregate:
       description: |
-        Trade tender metrics that correspond to the defined type
-      $ref: "#/TradeTenderMetrics"
+        A summary roll-up of trade tender metrics that correspond to the defined type
+      $ref: "#/TradeTenderMetricAggregate"
   additionalProperties: false
 
-TradeTenderTypeMetricsCollection:
+TradeTenderTypeMetricAggregateCollection:
   description: |
-    Collection of trade tender mentrics per tender type.
-    Each member of the collection represents metrics per type.
+    Collection of trade tender metric aggregates per tender type.
+    Each member of the collection represents a summary roll-up of metrics per type.
   type: array
   items:
-    $ref: "#/TradeTenderTypeMetrics"
+    $ref: "#/TradeTenderTypeMetricAggregate"
 
 CustomMetricGroup:
   description: |
